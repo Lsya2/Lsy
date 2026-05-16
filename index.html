@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>회로이론 학습 보조 웹앱</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- 상단: 과제용 제목 및 개요 -->
+  <header class="site-header">
+    <p class="badge">EE · Circuit Theory</p>
+    <h1>회로이론 학습 보조 웹앱</h1>
+    <p class="lead">
+      전기전자공학부 회로이론 복습용 도구입니다. 옴의 법칙·전력·합성저항 계산과
+      기초 개념 퀴즈를 브라우저에서 바로 사용할 수 있습니다.
+    </p>
+    <nav class="toc" aria-label="기능 바로가기">
+      <a href="#ohm">옴의 법칙</a>
+      <a href="#power">전력</a>
+      <a href="#resistor">합성저항</a>
+      <a href="#quiz">퀴즈</a>
+    </nav>
+  </header>
+
+  <main class="layout">
+    <!-- 1. 옴의 법칙 -->
+    <section id="ohm" class="card" aria-labelledby="ohm-title">
+      <header class="card__head">
+        <h2 id="ohm-title">1. 옴의 법칙 계산기</h2>
+        <p>
+          전압(V), 전류(I), 저항(R) 중 <strong>정확히 두 값</strong>만 입력하면 나머지 하나를 계산합니다.
+          세 값을 모두 입력하면 <code>V = I × R</code> 관계가 성립하는지 검증합니다.
+        </p>
+      </header>
+
+      <div class="grid-3">
+        <label class="field">
+          <span>전압 V <em class="unit">[V]</em></span>
+          <input id="ohm-v" type="number" step="any" placeholder="예: 12" inputmode="decimal" />
+        </label>
+        <label class="field">
+          <span>전류 I <em class="unit">[A]</em></span>
+          <input id="ohm-i" type="number" step="any" placeholder="예: 0.5" inputmode="decimal" />
+        </label>
+        <label class="field">
+          <span>저항 R <em class="unit">[Ω]</em></span>
+          <input id="ohm-r" type="number" step="any" placeholder="예: 24" inputmode="decimal" />
+        </label>
+      </div>
+
+      <div class="actions">
+        <button type="button" id="ohm-calc" class="btn btn--primary">계산 / 검증</button>
+        <button type="button" id="ohm-reset" class="btn btn--ghost">초기화</button>
+      </div>
+
+      <output id="ohm-result" class="result" aria-live="polite"></output>
+
+      <aside class="formula-box">
+        <p class="formula-box__title">기본 관계식</p>
+        <ul>
+          <li><code>V = I × R</code></li>
+          <li><code>I = V / R</code> &nbsp;(R ≠ 0)</li>
+          <li><code>R = V / I</code> &nbsp;(I ≠ 0)</li>
+        </ul>
+      </aside>
+    </section>
+
+    <!-- 2. 전력 -->
+    <section id="power" class="card" aria-labelledby="power-title">
+      <header class="card__head">
+        <h2 id="power-title">2. 전력 계산기</h2>
+        <p>
+          사용할 공식을 선택한 뒤, 해당 공식에 필요한 값만 입력합니다. 결과는 와트(W)로 표시됩니다.
+        </p>
+      </header>
+
+      <fieldset class="fieldset">
+        <legend>공식 선택</legend>
+        <label class="choice">
+          <input type="radio" name="power-mode" value="vi" checked />
+          <span><code>P = V × I</code></span>
+        </label>
+        <label class="choice">
+          <input type="radio" name="power-mode" value="i2r" />
+          <span><code>P = I² × R</code></span>
+        </label>
+        <label class="choice">
+          <input type="radio" name="power-mode" value="v2r" />
+          <span><code>P = V² / R</code></span>
+        </label>
+      </fieldset>
+
+      <div id="panel-vi" class="grid-2 power-panel">
+        <label class="field">
+          <span>전압 V <em class="unit">[V]</em></span>
+          <input id="pw-v-vi" type="number" step="any" placeholder="예: 5" />
+        </label>
+        <label class="field">
+          <span>전류 I <em class="unit">[A]</em></span>
+          <input id="pw-i-vi" type="number" step="any" placeholder="예: 0.2" />
+        </label>
+      </div>
+
+      <div id="panel-i2r" class="grid-2 power-panel hidden">
+        <label class="field">
+          <span>전류 I <em class="unit">[A]</em></span>
+          <input id="pw-i-i2r" type="number" step="any" placeholder="예: 1" />
+        </label>
+        <label class="field">
+          <span>저항 R <em class="unit">[Ω]</em></span>
+          <input id="pw-r-i2r" type="number" step="any" placeholder="예: 10" />
+        </label>
+      </div>
+
+      <div id="panel-v2r" class="grid-2 power-panel hidden">
+        <label class="field">
+          <span>전압 V <em class="unit">[V]</em></span>
+          <input id="pw-v-v2r" type="number" step="any" placeholder="예: 12" />
+        </label>
+        <label class="field">
+          <span>저항 R <em class="unit">[Ω]</em></span>
+          <input id="pw-r-v2r" type="number" step="any" placeholder="예: 4" />
+        </label>
+      </div>
+
+      <div class="actions">
+        <button type="button" id="power-calc" class="btn btn--primary">전력 계산</button>
+        <button type="button" id="power-reset" class="btn btn--ghost">초기화</button>
+      </div>
+
+      <output id="power-result" class="result" aria-live="polite"></output>
+    </section>
+
+    <!-- 3. 직렬/병렬 -->
+    <section id="resistor" class="card" aria-labelledby="res-title">
+      <header class="card__head">
+        <h2 id="res-title">3. 직렬 · 병렬 합성저항</h2>
+        <p>
+          저항값을 쉼표로 구분해 입력합니다. 예: <code>100, 220, 330</code>
+          (단위 Ω). 직렬은 합, 병렬은 역수의 합으로 등가저항을 구합니다.
+        </p>
+      </header>
+
+      <fieldset class="fieldset">
+        <legend>연결 방식</legend>
+        <label class="choice">
+          <input type="radio" name="res-mode" value="series" checked />
+          <span>직렬 — <code>R<sub>total</sub> = R₁ + R₂ + …</code></span>
+        </label>
+        <label class="choice">
+          <input type="radio" name="res-mode" value="parallel" />
+          <span>병렬 — <code>1/R<sub>total</sub> = 1/R₁ + 1/R₂ + …</code></span>
+        </label>
+      </fieldset>
+
+      <label class="field field--block">
+        <span>저항 목록 <em class="unit">[Ω]</em></span>
+        <input id="res-list" type="text" placeholder="예: 100, 220, 330" />
+      </label>
+
+      <div class="actions">
+        <button type="button" id="res-calc" class="btn btn--primary">합성저항 계산</button>
+        <button type="button" id="res-reset" class="btn btn--ghost">초기화</button>
+      </div>
+
+      <output id="res-result" class="result" aria-live="polite"></output>
+    </section>
+
+    <!-- 4. 퀴즈 -->
+    <section id="quiz" class="card" aria-labelledby="quiz-title">
+      <header class="card__head">
+        <h2 id="quiz-title">4. 회로이론 기초 퀴즈</h2>
+        <p>
+          KCL, KVL, 옴의 법칙, 전력, 직렬/병렬 관련 객관식 5문항입니다.
+          보기를 선택하면 즉시 정답 여부가 표시되며, 모두 풀면 총점이 나타납니다.
+        </p>
+      </header>
+
+      <div id="quiz-questions" class="quiz-list"></div>
+
+      <div id="quiz-score" class="quiz-score" aria-live="polite">
+        아직 풀지 않은 문제가 있습니다. 보기를 선택해 주세요.
+      </div>
+
+      <div class="actions">
+        <button type="button" id="quiz-reset" class="btn btn--ghost">다시 풀기</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+  <p>HTML · CSS · JavaScript만 사용한 교육용 웹앱 (서버·외부 라이브러리 없음)</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
